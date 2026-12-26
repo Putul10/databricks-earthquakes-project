@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    pipeline_bronze_silver:
+      name: bronze_silver
+      configuration:
+        catalog_name: ${var.catalog}
+      libraries:
+        - glob:
+            include: ../src/DLT_pipelines/bronze_silver/transformations/**
+      schema: silver
+      continuous: false
+      mode: production
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog}
+      serverless: true
+      root_path: ../src/DLT_pipelines/bronze_silver
+      
